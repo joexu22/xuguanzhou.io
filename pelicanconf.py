@@ -40,3 +40,7 @@ DEFAULT_PAGINATION = 10
 
 # Uncomment following line if you want document-relative URLs when developing
 RELATIVE_URLS = True
+# Contact form delivery (formsubmit.co). After the inbox owner confirms the
+# activation email, swap this for the random alias FormSubmit provides so the
+# address is not visible in the page source.
+CONTACT_FORM_ID = 'xu@xucapitalllc.com'

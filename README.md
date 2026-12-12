@@ -17,22 +17,10 @@ This website contains the following:
   * Thinking about rewriting the entire application in React? or Flask?
 * The template inspiration I credit to a fellow computer scientist
 
-# Hosting/Backend
-* This website is now hosted on an Amazon EC2 Container - modeled off of LAMP software architecture
-* Originally hosted as a github.io page
-* Potentially will migrate this onto a Amazon S3
-  * Thinking about wrapping the whole application into a deployable DOCKER cluster
-* HTTPD
-  * /sbin/service httpd start
-  * /sbin/service httpd stop
-
-# Git Hook Methodology
-* This needs to be re-enabled after the EC2 migration
-  * Need to be able to deploy and edit this website from any remote internet location
-  * Connection
-    * Public: 3.82.170.186
-	* Private: 172.31.95.201
-  * Needs to be incorporated into a CICD pipeline
+# Hosting
+* Live at https://joegxu.com (domain on GoDaddy, DNS pointed at GitHub Pages)
+* Every push to the default branch builds with Pelican and deploys via `.github/workflows/pages.yml`
+* History: github.io page -> AWS EC2 (LAMP, xuguanzhou.io) -> GitHub Pages (joegxu.com)
 
 # Dev Notes (Testing)
 * ```python3 -m pip install -r requirements.txt```
@@ -40,4 +28,4 @@ This website contains the following:
 * ```pelican --listen```
 
 # Deploy Notes
-* ```rsync -avc --delete output/ /var/www/html```
+* Push to the default branch; GitHub Actions does the rest

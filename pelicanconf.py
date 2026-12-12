@@ -30,7 +30,7 @@ AUTHOR_FEED_RSS = None
 LINKS = (('Pelican', 'https://getpelican.com/'),
          ('Python.org', 'https://www.python.org/'),
          ('Jinja2', 'https://palletsprojects.com/p/jinja/'),
-         ('Joe\'s Website', 'http://xuguanzhou.io'),)
+         ('Joe\'s Website', 'https://joegxu.com'),)
 
 # Social widget
 SOCIAL = (('You can add links in your config file', '#'),

@@ -5,6 +5,6 @@ Author: Joe Xu
 Slug: blog
 Summary: Blog Placement Holder
 Template: archives
-url: blog
-Save_as: blog
+url: blog/
+Save_as: blog/index.html
 ---

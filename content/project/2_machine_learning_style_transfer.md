@@ -8,4 +8,4 @@ LinkUrl: https://github.com/joexu22/MachineLearningPractice
 ---
 
 # Link:
-<a href="https://github.com/joexu22/xuguanzhou.io">Link to Github Repo</a>
+<a href="https://github.com/joexu22/MachineLearningPractice">Link to Github Repo</a>

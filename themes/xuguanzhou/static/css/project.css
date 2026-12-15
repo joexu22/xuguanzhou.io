@@ -1,17 +1,36 @@
 /* project grid */
 
+.project-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+}
+
+@media (min-width: 768px) {
+    .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1200px) {
+    .project-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
 .project-item {
-    height: 250px;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 15px;
+    overflow-wrap: anywhere;
     text-align: center;
-    margin: 20px 10px;
     border: 2px solid #aaa;
     border-radius: 5px;
     box-shadow: 3px 3px 8px #333;
-    font-family: 'Fantasque Sans Mono'
+    font-family: 'Fantasque Sans Mono';
 }
 
 .project-title {
-    margin-top: 20px;
     font-size: 1.4em;
     color: #7890A8;
 }
@@ -28,17 +47,17 @@
 }
 
 .project-link {
-    width: 100%;
-    position: absolute;
-    bottom: 20px;
-    left: 0;
+    margin-top: auto;
+    padding-top: 15px;
 }
 
-@media (max-width: 768px) {
-    .project-item {
-        height: 200px;
-    }
-    .project-link {
-        bottom: 0px;
-    }
+.project-link .btn {
+    white-space: normal;
+    /* Keep keyboard focus clear of the fixed navbar, even when it wraps. */
+    scroll-margin-block: 115px 10px;
+}
+
+.project-link .btn:focus-visible {
+    outline: 2px solid #1e304e;
+    outline-offset: 3px;
 }

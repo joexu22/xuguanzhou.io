@@ -20,6 +20,16 @@ If that analogy holds up, I think robots could eventually do most of the work we
 
 I do think there are some tasks a humanoid robot could do better than we would. Or maybe it wouldn't need to be humanoid at all.
 
+I think we'll probably end up powering everything with the sun.
+
+If I remember right, most of the energy we get here on Earth comes from the sun, and a much smaller share comes from inside the Earth. I'm thinking of magma and radioactive decay. I'm not sure where the magnetic field fits in, if at all.
+
+That got me thinking about turning matter into energy. I wonder if we'll ever find a practical way to do the reverse... turn energy into matter.
+
+Say we had all the robot labor we wanted. For the rest of my lifetime, at least, I think most of the real work would come down to turning sunlight into the goods and services we use.
+
+Maybe the interesting work, and the money, would be in turning sunlight into energy we can use. I figure we'd still make things and do things for each other.
+
 But would it make economic sense? How does the amortized cost of running a robot to do a job compare with the cost of training a human to do it?
 
 I don't know.

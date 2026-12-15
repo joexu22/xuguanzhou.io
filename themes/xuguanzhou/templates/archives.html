@@ -14,7 +14,7 @@
 	{% if category=="posts" %}
 		{% for article in articles|sort(attribute="date", reverse=true) %}
 			<div class="blog-post" style="display:block" onclick="location.href='/{{ article.url }}'" style="cursor: pointer">
-				<div class="blog-thumb"> 
+				<div class="blog-thumb{% if article.portrait %} blog-thumb--portrait{% endif %}">
 					<a href="/"><img width="200px;" src='{{ SITE_URL }}/{{ THEME_STATIC_DIR }}/images/project/{{ article.image }}'{% if article.imagealt %} alt="{{ article.imagealt|e }}"{% endif %}></a>
 				</div>
 				<div class="blog-content">

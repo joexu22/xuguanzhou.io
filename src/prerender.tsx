@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path'
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { posts, projects, type Article } from './content'
-import { routes } from './routes'
+import { routes, type Route } from './routes'
 import { SITE_NAME, SITE_URL } from './site'
 
 const escape = (text: string) =>
@@ -17,11 +17,30 @@ function write(path: string, body: string) {
   writeFileSync(file, body)
 }
 
+function head({ path, title, description, image, published, noindex }: Route) {
+  const meta = (attr: string, key: string, value: string) => `<meta ${attr}="${key}" content="${escape(value)}" />`
+  const tags = [`<title>${escape(title)}</title>`, meta('name', 'description', description)]
+  if (noindex) return [...tags, meta('name', 'robots', 'noindex')].join('\n\t')
+  return [
+    ...tags,
+    `<link rel="canonical" href="${SITE_URL}${path}" />`,
+    meta('property', 'og:site_name', SITE_NAME),
+    meta('property', 'og:type', published ? 'article' : 'website'),
+    meta('property', 'og:title', title),
+    meta('property', 'og:description', description),
+    meta('property', 'og:url', SITE_URL + path),
+    meta('property', 'og:image', SITE_URL + (image ?? '/theme/images/profile.png')),
+    ...(published ? [meta('property', 'article:published_time', published)] : []),
+    meta('name', 'twitter:card', 'summary'),
+  ].join('\n\t')
+}
+
 const template = readFileSync('dist/index.html', 'utf8')
-for (const { path, title, element } of routes) {
+for (const route of routes) {
+  const { path, element } = route
   const app = renderToString(<StrictMode>{element}</StrictMode>)
   const html = template
-    .replace(/<title>.*?<\/title>/, () => `<title>${escape(title)}</title>`)
+    .replace(/<title>.*?<\/title>/, () => head(route))
     .replace('<!--app-->', () => app)
   write(path.endsWith('/') ? `${path}index.html` : path, html)
 }
@@ -42,5 +61,13 @@ function feed(path: string, articles: Article[]) {
 feed('/feeds/all.atom.xml', [...posts, ...projects])
 feed('/feeds/posts.atom.xml', posts)
 feed('/feeds/project.atom.xml', projects)
+
+write(
+  '/sitemap.xml',
+  `<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes
+    .filter((route) => route.sitemap)
+    .map((route) => `<url><loc>${SITE_URL}${route.path}</loc></url>`)
+    .join('')}</urlset>\n`,
+)
 
 console.log(`prerendered ${routes.length} pages`)

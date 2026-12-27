@@ -6,6 +6,7 @@ Date: 2026-12-14
 Tag: AI
 Image: skydive-robot-puppet-thumb.webp
 ImageAlt: A robot suspended by glowing strings types on a laptop above the clouds.
+SocialImage: skydive-robot-puppet.jpg
 Portrait: skydive-robot-puppet.webp
 PortraitAlt: A man guides a robot with glowing puppet strings as it types on a laptop high above the clouds and mountains.
 ---

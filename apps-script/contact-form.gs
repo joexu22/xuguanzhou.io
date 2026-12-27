@@ -7,7 +7,7 @@
  * Deploy: script.google.com -> New project -> paste this file ->
  *   Deploy -> New deployment -> type "Web app"
  *   Execute as: Me    Who has access: Anyone
- * Copy the web app URL (ends in /exec) into CONTACT_ENDPOINT in pelicanconf.py.
+ * Copy the web app URL (ends in /exec) into CONTACT_ENDPOINT in src/site.ts.
  */
 
 const TO = 'xu@xucapitalllc.com';

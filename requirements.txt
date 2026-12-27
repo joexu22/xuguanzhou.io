@@ -1,2 +1,0 @@
-pelican[markdown]>=4.9
-typogrify

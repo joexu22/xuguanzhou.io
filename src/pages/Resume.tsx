@@ -111,7 +111,7 @@ export function Resume() {
         <h3>Bachelor of Science in Computer Science</h3>
         <h4>The University of Alabama &bull; Tuscaloosa, Alabama</h4>
         <h5>Cumulative GPA : 3.43/4.00</h5>
-        <h5>Honers College</h5>
+        <h5>Honors College</h5>
         <h5>National Merit Scholar</h5>
         <h3>High School Diploma</h3>
         <h4>Chandler Preparatory Academy &bull; Chandler, Arizona</h4>

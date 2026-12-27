@@ -9,6 +9,8 @@ export interface Article {
   linkUrl?: string
   image?: string
   imageAlt?: string
+  /** PNG or JPG for link previews (LinkedIn does not accept WebP). */
+  socialImage?: string
   portrait?: string
   portraitAlt?: string
   html: string
@@ -42,6 +44,7 @@ function load(modules: Modules): Article[] {
         linkUrl: meta.linkurl,
         image: meta.image,
         imageAlt: meta.imagealt,
+        socialImage: meta.socialimage ?? meta.image,
         portrait: meta.portrait,
         portraitAlt: meta.portraitalt,
         html,

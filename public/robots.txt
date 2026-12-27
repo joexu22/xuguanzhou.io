@@ -1,2 +1,4 @@
 User-agent: *
 Disallow: /pictures
+
+Sitemap: https://joegxu.com/sitemap.xml

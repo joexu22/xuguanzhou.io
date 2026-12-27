@@ -4,3 +4,7 @@ __pycache__/
 
 /output
 node_modules
+
+/dist
+/.ssr
+.DS_Store
